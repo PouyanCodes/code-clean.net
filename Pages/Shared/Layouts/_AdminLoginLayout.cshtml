@@ -1,0 +1,80 @@
+﻿
+<!DOCTYPE HTML>
+<html lang="fa" dir="rtl">
+
+<head>
+
+    <title>@ViewData["Title"] | ورود به سیستم مدیریت </title>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="@ViewData["Description"] | ورود به سیستم مدیریت ">
+    <meta name="fontiran.com:license" content="NE29X">
+    <link rel="shortcut icon" href="~/Themes/AdminPanel/ModiranTheme/images/favicon.png">
+
+    <!-- BEGIN CSS -->
+
+    <link href="~/Themes/AdminPanel/ModiranTheme/plugins/bootstrap/bootstrap5/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="~/Themes/AdminPanel/ModiranTheme/plugins/simple-line-icons/css/simple-line-icons.min.css" rel="stylesheet">
+    <link href="~/Themes/AdminPanel/ModiranTheme/plugins/paper-ripple/dist/paper-ripple.min.css" rel="stylesheet">
+    <link href="~/Themes/AdminPanel/ModiranTheme/plugins/iCheck/skins/square/_all.css" rel="stylesheet">
+    <link href="~/Themes/AdminPanel/ModiranTheme/css/style.css" rel="stylesheet">
+    <link href="~/Themes/AdminPanel/ModiranTheme/css/colors.css" rel="stylesheet">
+
+    @RenderSection("Styles", false)
+
+    <!-- END CSS -->
+
+</head>
+
+<body class="fix-header active-ripple theme-darkpurple">
+
+    <!-- BEGIN LOEADING -->
+
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- END LOEADING -->
+
+    <!-- BEGIN WRAPPER -->
+
+    <div class="fixed-modal-bg"></div>
+
+    <div class="modal-page shadow">
+        <div class="container-fluid">
+            <div class="row">
+
+                <div class="col-md-12">
+
+                    <div class="logo-con m-t-10 m-b-10">
+                        <img src="~/Themes/AdminPanel/ModiranTheme/images/logo.png" class="light-logo center-block img-responsive" alt="لوگو سایت">
+                    </div>
+
+                    @RenderBody()
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- END WRAPPER -->
+
+    <!-- BEGIN JS -->
+    
+    <script src="~/Themes/AdminPanel/ModiranTheme/plugins/jquery/dist/jquery-3.6.1.min.js"></script>
+    <script src="~/Themes/AdminPanel/ModiranTheme/plugins/jquery-migrate/jquery-migrate-1.2.1.min.js"></script>
+    <script src="~/Themes/AdminPanel/ModiranTheme/plugins/bootstrap/bootstrap5/js/bootstrap.bundle.min.js"></script>
+    <script src="~/Themes/AdminPanel/ModiranTheme/plugins/paper-ripple/dist/PaperRipple.min.js"></script>
+    <script src="~/Themes/AdminPanel/ModiranTheme/plugins/iCheck/icheck.min.js"></script>
+    <script src="~/Themes/AdminPanel/ModiranTheme/plugins/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/Themes/AdminPanel/ModiranTheme/plugins/jquery-validation/src/localization/messages_fa.js"></script>
+    <script src="~/Themes/AdminPanel/ModiranTheme/js/core.js"></script>
+    <script src="~/Themes/AdminPanel/ModiranTheme/js/pages/login.js"></script>
+
+    @RenderSection("Scripts", false)
+
+    <!-- END JS -->
+
+</body>
+</html>

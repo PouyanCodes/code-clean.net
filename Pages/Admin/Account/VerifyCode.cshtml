@@ -1,0 +1,40 @@
+﻿
+@page
+@model Code.Clean.net.RazorPages.Pages.Admin.Account.VerifyCodeModel
+
+@{
+    Layout = "Layouts/_AdminLoginLayout";
+
+    ViewData["Title"] = "ورود کلمه عبور موقت";
+    ViewData["Description"] = "ورود کلمه عبور موقت";
+}
+
+<h1 class="text-center m-b-20">ورود به سیستم مدیریت</h1>
+<hr>
+
+<form role="form" method="post" class="m-t-30 m-b-30">
+    <input type="hidden" asp-for="Login.PhoneNumber" value="@TempData["PhoneNumber"]" />
+    <div class="form-group">
+        <div class="input-group">
+            <span class="input-group-addon">
+                <i class="icon-key"></i>
+            </span>
+            <input asp-for="Login.Code" class="form-control rtl text-left" type="text" placeholder="رمز موقتی که دریافت کرده اید را وارد نمایید" required>
+        </div>
+        <span class="text-danger">@TempData["ErrorMessage"]</span>
+    </div>
+    <p class="mb-4">
+        <button class="btn btn-success btn-block" type="submit">
+            <i class="icon-login font-lg"></i>
+            تایید کد موقت
+        </button>
+    </p>
+
+    @if (TempData["BackToLogin"] != null)
+    {
+        <a class="text-primary" href="/admin/account/login">برگشت به صفحه ی ورود شماره تماس</a>
+    }
+
+</form>
+
+<hr class="m-b-30">

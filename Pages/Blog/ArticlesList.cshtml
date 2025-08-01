@@ -1,0 +1,83 @@
+﻿
+@page
+@using MaWeb.Application.Tools.Convertors
+@model Code.Clean.net.RazorPages.Pages.Blog.ArticlesListModel
+
+@{
+    Layout = "Layouts/_WebLayout";
+    ViewData["Title"] = "آموزش پروژه ‌محور NET Core و معماری نرم‌افزار | یادگیری اصولی";
+    ViewData["Description"] = "جدیدترین مقالات و آموزش‌ های تخصصی .NET Core، ASP.NET Core و C#. یادگیری اصولی معماری نرم‌افزار و توسعه وب ، به ‌صورت گام ‌به ‌گام و پروژه‌ محور.";
+}
+
+<section class="position-relative">
+    <div class="container" data-sticky-container>
+        <div class="row">
+            <div class="col-lg-9">
+
+                <div class="mb-4">
+                    <h1 class="m-0"><i class="bi bi-hourglass-top me-2"></i>آخرین مقالات حوزه برنامه نویسی</h1>
+                    <p>اخبار ، دانستنی ، آموزش های روز تکنولوژی و برنامه نویسی </p>
+                </div>
+
+                <div class="row gy-4">
+
+                    @foreach (var article in Model.ArticlesList.Articles)
+                    {
+                        <div class="col-sm-6">
+                            <div class="card">
+                                <div class="position-relative">
+                                    <a href="/blog/article/@article.Url">
+                                        <img class="card-img" src="~/WebContent/Blog/@article.Poster/Main.jpg" alt="پوستر مقاله @article.Title">
+                                    </a>
+                                </div>
+                                <div class="card-body px-0 pt-3">
+                                    <h2 class="card-title mt-2"><a href="/blog/article/@article.Url" class="btn-link text-reset">@article.Title</a></h2>
+                                    <p class="card-text">@article.Introduction</p>
+                                    <ul class="nav nav-divider align-items-center d-none d-sm-inline-block">
+                                        <li class="nav-item">
+                                            <div class="nav-link">
+                                                <div class="d-flex align-items-center position-relative">
+                                                    <div class="avatar avatar-xs">
+                                                        <img class="avatar-img rounded-circle" src="~/WebContent/UserAvatars/Default/48.png" alt="تصویر پروفایل نویسنده مقاله">
+                                                    </div>
+                                                    <span class="ms-3">با <a href="#" class="stretched-link text-reset btn-link">سید پویان نبوی</a></span>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li class="nav-item">@article.CreateDate.ToShamsi()</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="col-12 text-center mt-5">
+
+                        <h5 class="text-center">صفحات</h5>
+
+                        <nav class="mb-5" aria-label="navigation">
+                            <ul class="pagination d-inline-block d-md-flex justify-content-center">
+                                @for (int i = 1; i <= (Model.ArticlesList.PageCount); i++)
+                                {
+                                    <li class="page-item @((i==Model.ArticlesList.CurrentPage)?"active":"")"><a class="page-link" href="/blog/articles-list?PageId=@i">@i</a></li>
+                                }
+                            </ul>
+                        </nav>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- SIDEBAR START -->
+
+            <div class="col-lg-3 mt-5 mt-lg-0">
+            </div>
+
+            <!-- SIDEBAR END -->
+
+        </div>
+    </div>
+</section>
+
+

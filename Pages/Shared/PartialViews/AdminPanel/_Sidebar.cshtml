@@ -1,0 +1,80 @@
+﻿
+<div id="sidebar">
+
+    <div class="sidebar-top">
+        <div class="user-box">
+            <a href="#">
+                <img src="~/WebContent/UserAvatars/Default/48.png" alt="عکس پروفایل" class="img-circle img-responsive">
+            </a>
+            <div class="user-details">
+                <h4>@User.Identity.Name</h4>
+                <p class="role">مدیر سایت</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="side-menu-container">
+        <ul class="metismenu" id="side-menu">
+
+            <li>
+                <a href="/admin/management/dashboard">
+                    <i class="icon-home"></i>
+                    <span>داشبورد</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#" class="dropdown-toggle">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>فروشگاه </span>
+                </a>
+                <ul>
+                    <li>
+                        <a href="/admin/shop/products-management">
+                            <span> مدیریت محصولات </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/shop/add-product">
+                            <span> افزودن محصول جدید </span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <li>
+                <a href="#" class="dropdown-toggle">
+                    <i class="fa-solid fa-blog"></i>
+                    <span>وبلاگ </span>
+                </a>
+                <ul>
+                    <li>
+                        <a href="/admin/articles/articles-management">
+                            <span> مدیریت مقاله ها </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/articles/add-article">
+                            <span> افزودن مقاله جدید </span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <li>
+                <a href="#" class="dropdown-toggle">
+                    <i class="fas fa-align-justify"></i>
+                    <span>دسته بندی</span>
+                </a>
+                <ul>
+                    <li>
+                        <a href="/admin/grouping/create-category">
+                            <span> مدیریت دسته بندی ها </span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+        </ul>
+    </div>
+</div>

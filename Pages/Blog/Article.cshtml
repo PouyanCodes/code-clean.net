@@ -1,0 +1,40 @@
+﻿
+@page "{id}"
+@using MaWeb.Application.Tools.Convertors
+@model Code.Clean.net.RazorPages.Pages.Blog.ArticleModel
+
+@{
+    Layout = "Layouts/_WebLayout";
+    ViewData["Title"] = Model.Article.Title;
+    ViewData["Description"] = $"آموزش برنامه نویسی. معماری نرم افزار.{Model.Article.Title}.";
+}
+
+<section>
+    <div class="container position-relative" data-sticky-container>
+        <div class="row">
+
+            <div class="col-lg-10 mb-5">
+                <a href="#" class="badge bg-primary bg-opacity-10 text-primary mb-2"><i class="fas fa-circle me-2 small fw-bold"></i>مقاله</a>
+                <span class="ms-2 small">تاریخ انتشار: @Model.Article.CreateDate.ToShamsi()</span>
+                <h1 class="display-6">@Model.Article.Title</h1>
+
+                <img class="rounded mt-3" src="~/WebContent/Blog/@Model.Article.Poster/Main.jpg" alt="پوستر مقاله @Model.Article.Title">
+
+                <div class="mt-4">
+                    @Html.Raw(Model.Article.Body)
+                </div>
+
+            </div>
+
+            <!-- START SIDEBAR -->
+
+            <div class="col-lg-2">
+                <div data-sticky data-margin-top="80" data-sticky-for="991">
+                </div>
+            </div>
+
+            <!-- END SIDEBAR-->
+
+        </div>
+    </div>
+</section>

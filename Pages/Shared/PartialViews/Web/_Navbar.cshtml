@@ -1,0 +1,47 @@
+﻿
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+
+        <!-- LOGO START -->
+
+        <a class="navbar-brand" href="/">
+            <img class="navbar-brand-item light-mode-item" src="~/Themes/Web/Blogzine/images/logo.svg" alt="لوگو وبسایت - حالت روشن">
+        </a>
+
+        <!-- LOGO END -->
+
+        <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="باز کردن - بستن منو">
+            <span class="text-body h6 d-none d-sm-inline-block">منو</span>
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- MAIN NAVBAR START -->
+
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll mx-auto">
+                <li class="nav-item"> <a class="nav-link" href="/">خانه</a></li>
+                <li class="nav-item"> <a class="nav-link" href="/blog/articles-list">وبلاگ</a></li>
+                <li class="nav-item"> <a class="nav-link" href="/contact-us">ارتباط</a></li>
+            </ul>
+        </div>
+
+        <!-- MAIN NAVBAR END -->
+
+        <div class="nav flex-nowrap align-items-center">
+
+            <div class="nav-item d-none d-md-block">
+
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <a href="/admin/management/dashboard" class="btn btn-sm btn-danger mb-0 mx-2">پنل ادمین</a>
+                }
+                else
+                {
+                    <a href="/admin/account/login" class="btn btn-sm btn-danger mb-0 mx-2">ورود به سایت</a>
+                }
+
+            </div>
+
+        </div>
+    </div>
+</nav>

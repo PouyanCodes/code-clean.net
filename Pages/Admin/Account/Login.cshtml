@@ -1,0 +1,33 @@
+﻿
+@page
+@model Code.Clean.net.RazorPages.Pages.Admin.Account.LoginModel
+
+@{
+    Layout = "Layouts/_AdminLoginLayout";
+
+    ViewData["Title"] = "ورود با کلمه عبور موقت";
+    ViewData["Description"] =  "ورود با کلمه عبور موقت";
+}
+
+<h1 class="text-center m-b-20">ورود به سیستم مدیریت</h1>
+<hr>
+
+<form role="form" method="post" class="m-t-30 m-b-30">
+    <div class="form-group">
+        <div class="input-group">
+            <span class="input-group-addon">
+                <i class="icon-phone"></i>
+            </span>
+            <input asp-for="Login.PhoneNumber" class="form-control rtl text-left" type="tel" placeholder="شماره تماس خود را وارد کنید" required>
+        </div>
+        <span class="text-danger" asp-validation-for="Login.PhoneNumber"></span>
+    </div>
+    <p>
+        <button class="btn btn-success btn-block" type="submit">
+            <i class="icon-login font-lg"></i>
+            ورود با کد موقت
+        </button>
+    </p>
+</form>
+
+<hr class="m-b-30">

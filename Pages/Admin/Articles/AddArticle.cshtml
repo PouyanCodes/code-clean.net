@@ -1,0 +1,222 @@
+﻿
+@page
+@model Code.Clean.net.RazorPages.Pages.Admin.Articles.AddArticleModel
+
+@{
+    ViewData["Title"] = "افزودن مقاله جدید";
+    ViewData["Breadcrumb"] = "افزودن مقاله جدید";
+}
+
+@section Styles
+{
+    <link href="~/Themes/AdminPanel/ModiranTheme/plugins/select2/dist/css/select2.min.css" rel="stylesheet">
+}
+
+
+<form method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="CreateVM.OwnerId" value="1" />
+    <div class="row">
+        <div class="col-md-8 col-xl-9">
+            <div class="portlet box shadow">
+                <div class="portlet-heading">
+                    <div class="portlet-title">
+                        <h3 class="title">
+                            <i class="icon-note"></i>
+                            افزودن مقاله جدید
+                        </h3>
+                    </div>
+                    <div class="buttons-box">
+                        <a class="btn btn-sm btn-default btn-round btn-fullscreen" rel="tooltip"
+                           title="تمام صفحه" href="#">
+                            <i class="icon-size-fullscreen"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    <div class="form-body">
+                        <div class="form-group">
+                            <div class="input-group">
+                                <input asp-for="CreateVM.Title" type="text" class="form-control" placeholder="عنوان مقاله">
+                            </div>
+                            <span class="text-danger" asp-validation-for="CreateVM.Title"></span>
+                        </div>
+                        <div class="form-group">
+                            <div class="input-group">
+                                <textarea asp-for="CreateVM.Introduction" class="form-control" rows="3" placeholder="مقدمه ای کوتاه از مقاله"></textarea>
+                            </div>
+                            <span class="text-danger" asp-validation-for="CreateVM.Introduction"></span>
+                        </div>
+                        <div class="form-group">
+                            <div class="input-group">
+                                <input asp-for="CreateVM.Url" class="form-control" placeholder="url دسترسی مقاله" />
+                            </div>
+                            <p class="help-block">جهت سئوی بهتر ، از کاراکتر اینگلیسی برای url استفاده کنید</p>
+                            <span class="text-danger" asp-validation-for="CreateVM.Url"></span>
+                        </div>
+                        <div class="form-group mt-3" dir="rtl">
+                            <div class="input-group">
+                                <textarea asp-for="CreateVM.Body" id="CreateVM_Body" class="form-control"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-success btn-round">
+                            <i class="icon-check"></i>
+                            افزودن مقاله
+                            <div class="paper-ripple"><div class="paper-ripple__background"></div><div class="paper-ripple__waves"></div></div>
+                        </button>
+                        <button type="reset" class="btn btn-warning btn-round">
+                            ریست
+                            <i class="icon-close"></i>
+                            <div class="paper-ripple"><div class="paper-ripple__background"></div><div class="paper-ripple__waves"></div></div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-xl-3">
+            <div class="portlet box shadow">
+                <div class="portlet-heading">
+                    <div class="portlet-title">
+                        <h3 class="title">
+                            <i class="far fa-images"></i>
+                            پوستر مقاله
+                        </h3>
+                    </div>
+                    <div class="buttons-box">
+                        <a class="btn btn-sm btn-default btn-round btn-collapse" rel="tooltip"
+                           title="کوچک کردن" href="#">
+                            <i class="icon-arrow-up"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    <div class="form-body">
+                        <div class="form-group relative">
+                            <img src="~/WebContent/Blog/Default/Small.jpg" class="img-responsive rounded" id="imgAvatar" alt="پوستر مقاله" />
+                            <input asp-for="CreateVM.PosterFile" type="file" class="form-control">
+                            <div class="input-group round mt-2">
+                                <input type="text" class="form-control file-input" placeholder="کلیک کنید">
+                                <span class="input-group-btn">
+                                    <button type="button" class="btn btn-success">
+                                        <i class="icon-picture"></i>
+                                        آپلود عکس
+                                        <div class="paper-ripple"><div class="paper-ripple__background"></div><div class="paper-ripple__waves"></div></div>
+                                    </button>
+                                </span>
+                            </div>
+                        </div>
+                        <span class="text-danger" asp-validation-for="CreateVM.PosterFile"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="portlet box shadow">
+                <div class="portlet-heading">
+                    <div class="portlet-title">
+                        <h3 class="title">
+                            وضعیت
+                        </h3>
+                    </div>
+                    <div class="buttons-box toggle toggle-mobile">
+                        <a class="btn btn-sm btn-default btn-round btn-collapse" rel="tooltip"
+                           title="کوچک کردن" href="#">
+                            <i class="icon-arrow-up"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <span class="input-group-addon">
+                                <i class="icon-options"></i>
+                            </span>
+                            <select asp-for="CreateVM.IsVisible" class="form-select">
+                                <option value="False">پیش نویس</option>
+                                <option value="True">نمایش در سایت</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>نوع مالکیت مقاله</label>
+                        <div class="input-group">
+                            <span class="input-group-addon">
+                                <i class="icon-options"></i>
+                            </span>
+                            <select asp-for="CreateVM.OwnerType" class="form-select">
+                                <option value="Public">عمومی</option>
+                                <option value="Private">شخصی</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="portlet box shadow">
+                <div class="portlet-heading">
+                    <div class="portlet-title">
+                        <h3 class="title">
+                            دسته بندی
+                        </h3>
+                    </div>
+                    <div class="buttons-box toggle toggle-mobile">
+                        <a class="btn btn-sm btn-default btn-round btn-collapse" rel="tooltip"
+                           title="کوچک کردن" href="#">
+                            <i class="icon-arrow-up"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    <div class="form-group">
+
+                        <label>انتخاب دسته های مرتبط</label>
+
+                        <select name="selectedCategories" class="form-control select2" multiple>
+
+                            @foreach (var category in Model.Categories)
+                            {
+                                <option value="@category.Id">@category.Title</option>
+                            }
+
+                        </select>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+
+@section Scripts
+{
+    <script src="~/Themes/AdminPanel/ModiranTheme/plugins/select2/dist/js/select2.full.min.js"></script>
+    <script src="~/Themes/AdminPanel/ModiranTheme/plugins/select2/dist/js/i18n/fa.js"></script>
+    <script src="~/Themes/AdminPanel/ModiranTheme/js/pages/select2.js"></script>
+
+    <script src="https://cdn.ckeditor.com/4.16.2/full/ckeditor.js"></script>
+
+    <script>
+        CKEDITOR.replace('CreateVM_Body', {
+            removeButtons: 'About,ShowBlocks,Iframe,PageBreak,Anchor,HiddenField,ImageButton,Button,Select,Textarea,TextField,Radio,Checkbox,Form,Scayt,SelectAll,Replace,Find,NewPage'
+        });
+    </script>
+
+    <script>
+        function readURL(input) {
+
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+
+                reader.onload = function (e) {
+                    $('#imgAvatar').attr('src', e.target.result);
+                }
+
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        $("#CreateVM_PosterFile").change(function () {
+            readURL(this);
+        });
+    </script>
+
+}

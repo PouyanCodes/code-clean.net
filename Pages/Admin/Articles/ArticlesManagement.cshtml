@@ -1,0 +1,153 @@
+﻿
+@page
+@model Code.Clean.net.RazorPages.Pages.Admin.Articles.ArticlesManagementModel
+
+@{
+    ViewData["Title"] = "مدیریت مقاله ها";
+    ViewData["Breadcrumb"] = "مدیریت مقاله ها";
+}
+
+@section Styles
+{
+    <link href="~/Themes/AdminPanel/ModiranTheme/plugins/data-table/DataTables-1.10.16/css/jquery.dataTables.css" rel="stylesheet">
+}
+
+<div class="col-12">
+    <div class="portlet box shadow">
+        <div class="portlet-heading">
+            <div class="portlet-title">
+                <h3 class="title">
+                    لیست مقاله ها
+                </h3>
+            </div>
+            <div class="buttons-box">
+                <a class="btn btn-sm btn-default btn-round btn-fullscreen" rel="tooltip"
+                   title="تمام صفحه" href="#">
+                    <i class="icon-size-fullscreen"></i>
+                </a>
+            </div>
+        </div>
+        <div class="portlet-body">
+            <div class="top-buttons-box mb-2">
+                <a class="btn btn-success" href="/admin/articles/add-article">
+                    <i class="icon-plus"></i>
+                    افزودن
+                </a>
+                <a class="btn btn-danger" onclick="openDeleteManyModal()">
+                    <i class="icon-trash"></i>
+                    حذف دسته جمعی
+                </a>
+            </div>
+
+            <form role="form" method="post">
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover table-striped" id="data-table">
+
+                        <thead>
+                            <tr>
+                                <th class="p-low"></th>
+                                <th>پوستر مقاله</th>
+                                <th>عنوان</th>
+                                <th>وضعیت نمایش</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var article in Model.Articles)
+                            {
+                                <tr>
+                                    <td>
+                                        <input type="checkbox" name="articleIds" value="@article.Id">
+                                    </td>
+
+                                    <td>
+                                        <img src="~/WebContent/Blog/@article.Poster/Small.jpg" width="90" height="50" class="img-rounded" alt="پوستر مقاله" />
+                                    </td>
+
+                                    <td>@article.Title</td>
+
+                                    <td>
+
+                                        @if (article.IsVisible == true)
+                                        {
+                                            <span class="label label-success"> نمایش در سایت</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="label label-info"> پیش نویس</span>
+                                        }
+
+                                    </td>
+
+                                    <td>
+                                        <a href="/admin/articles/edit-article/@article.Id" class="text-primary">ویرایش</a> |
+                                        <a class="text-danger" onclick="GoDeleteModal('/admin/articles/delete-article/@article.Id')" data-bs-toggle="modal" data-bs-target="#deleteModal">حذف</a>
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+                </div>
+
+                <!-- BEGIN DELETE MANY MODAL-->
+
+                <div id="deleteManyModal" class="modal fade" tabindex="-1" style="display: none;" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <button type="button" class="close" data-bs-dismiss="modal">×</button>
+                                <h4 class="modal-title">حذف چند تایی</h4>
+                            </div>
+                            <div class="modal-body">
+                                <p></p>
+                                <p>آیا از حذف موارد انتخاب شده اطمینان دارید ؟</p>
+                            </div>
+                            <div class="modal-footer">
+                                <p class="text-right">
+                                    <button type="submit" class="btn btn-success btn-round">حذف کن<div class="paper-ripple"><div class="paper-ripple__background"></div><div class="paper-ripple__waves"></div></div></button>
+                                    <button type="button" class="btn btn-danger btn-round" data-bs-dismiss="modal">بیخیال<div class="paper-ripple"><div class="paper-ripple__background"></div><div class="paper-ripple__waves"></div></div></button>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- END DELETE MANY MODAL-->
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+
+@section Modals
+{
+    @await Html.PartialAsync("Modals/_deleteModal", string.Empty)
+}
+
+
+@section Scripts
+{
+    <script src="~/Themes/AdminPanel/ModiranTheme/plugins/data-table/js/jquery.dataTables.min.js"></script>
+    <script src="~/Themes/AdminPanel/ModiranTheme/js/pages/datatable.js"></script>
+
+    <script>
+        function openDeleteManyModal() {
+
+            var checkboxes = document.querySelectorAll("input[name='articleIds']:checked");
+
+            if (checkboxes.length === 0) {
+                return;
+            }
+
+            var modal = new bootstrap.Modal(document.getElementById("deleteManyModal"));
+            modal.show();
+        }
+    </script>
+}

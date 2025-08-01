@@ -1,0 +1,133 @@
+﻿
+@page "{id}"
+@model Code.Clean.net.RazorPages.Pages.Admin.Grouping.EditCategoryModel
+
+@{
+    ViewData["Title"] = "ویرایش دسته بندی";
+    ViewData["Breadcrumb"] = "ویرایش دسته بندی";
+}
+
+<div class="col-xl-5">
+    <div class="portlet box shadow">
+        <div class="portlet-heading">
+            <div class="portlet-title">
+                <h3 class="title">
+                    <i class="icon-note"></i>
+                    مشخصات دسته بندی
+                </h3>
+            </div>
+        </div>
+        <div class="portlet-body">
+            <form role="form" method="post">
+                <input type="hidden" asp-for="EditVM.Id" />
+                <div class="form-body">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <input type="text" asp-for="EditVM.Title" class="form-control" placeholder="عنوان دسته بندی">
+                        </div>
+                        <span class="text-danger" asp-validation-for="EditVM.Title"></span>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-group">
+                            <input type="text" asp-for="EditVM.Slug" class="form-control" placeholder="نامک">
+                        </div>
+                        <span class="text-danger" asp-validation-for="EditVM.Slug"></span>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-group">
+                            <span class="input-group-addon">
+                                <i class="icon-options"></i>
+                            </span>
+                            <select asp-for="EditVM.CategoryType" class="form-select">
+                                <option value="Global">سراسری</option>
+                                <option value="Products">محصولات</option>
+                                <option value="Weblog">وبلاگ</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-group">
+                            <input type="hidden" asp-for="EditVM.ParentId" value="0" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-group">
+                            <textarea asp-for="EditVM.Description" class="form-control" rows="5" placeholder="توضیحات"></textarea>
+                        </div>
+                        <span class="text-danger" asp-validation-for="EditVM.Description"></span>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success btn-round">
+                        <i class="icon-check"></i>
+                        ویرایش
+                        <div class="paper-ripple"><div class="paper-ripple__background"></div><div class="paper-ripple__waves"></div></div>
+                    </button>
+                    <button type="reset" class="btn btn-warning btn-round">
+                        پاک کردن
+                        <i class="icon-close"></i>
+                        <div class="paper-ripple"><div class="paper-ripple__background"></div><div class="paper-ripple__waves"></div></div>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<div class="col-xl-7">
+    <div class="portlet box shadow">
+        <div class="portlet-heading">
+            <div class="portlet-title">
+                <h3 class="title">
+                    نمای کلی
+                </h3>
+            </div>
+            <div class="buttons-box">
+                <a class="btn btn-sm btn-default btn-round btn-fullscreen" rel="tooltip" href="#" aria-label="تمام صفحه" data-bs-original-title="تمام صفحه">
+                    <i class="icon-size-fullscreen"></i>
+                    <div class="paper-ripple"><div class="paper-ripple__background"></div><div class="paper-ripple__waves"></div></div>
+                </a>
+            </div>
+        </div>
+        <div class="portlet-body">
+
+            @if (Model.Categories != null)
+            {
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>عنوان</th>
+                                <th>نامک</th>
+                                <th>نوع دسته بندی</th>
+                                <th>عمل</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var category in Model.Categories)
+                            {
+                                <tr>
+                                    <td>@category.Title</td>
+                                    <td>@category.Slug</td>
+                                    <td> @category.CategoryType</td>
+                                    <td>
+                                        <a class="text-primary" href="/admin/grouping/edit-category/@category.Id">ویرایش</a> |
+                                        <a class="text-danger" onclick="GoDeleteModal('/admin/grouping/delete-category/@category.Id')" data-bs-toggle="modal" data-bs-target="#deleteModal">حذف</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+
+
+@section Modals
+{
+    @await Html.PartialAsync("Modals/_deleteModal", string.Empty)
+}

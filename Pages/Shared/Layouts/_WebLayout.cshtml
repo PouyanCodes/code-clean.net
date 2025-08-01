@@ -1,0 +1,80 @@
+﻿
+<!DOCTYPE HTML>
+<html lang="fa" dir="rtl">
+
+<head>
+
+    <title>@ViewData["Title"] | Code-Clean </title>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="@ViewData["Description"]">
+
+    <link href="~/Themes/Web/Blogzine/images/favicon.ico" rel="shortcut icon">
+
+    <!-- BEGIN CSS -->
+
+    <partial name="PartialViews/Web/_Styles" />
+    @RenderSection("Styles", false)
+
+    <!-- END CSS -->
+
+</head>
+
+<body>
+
+    <!-- PRELOADER START -->
+
+    <div class="preloader">
+        <div class="loader">
+            <div class="sh1"></div>
+            <div class="sh2"></div>
+        </div>
+    </div>
+
+    <!-- PRELOADER END -->
+
+
+    <!-- HEADER START -->
+
+    <header class="navbar-light navbar-sticky header-static">
+
+        <!-- BEGIN NAVBAR -->
+
+        <partial name="PartialViews/Web/_Navbar" />
+
+        <!--  END NAVBAR -->
+
+    </header>
+
+    <!-- HEADER END -->
+
+
+    <!-- BEGIN PAGE CONTENT -->
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <!-- END PAGE CONTENT -->
+
+
+    <!-- FOOTER-->
+    <partial name="PartialViews/Web/_Footer" />
+
+
+    <!-- BACK TO TOP -->
+    <div class="back-top"><i class="bi bi-arrow-up-short"></i></div>
+
+
+    <!-- BEGIN JS -->
+
+    <partial name="PartialViews/Web/_Scripts" />
+    @RenderSection("Scripts", false)
+
+    <!-- END JS -->
+
+</body>
+
+</html>
+
